@@ -1,0 +1,3 @@
+[submodule "marble-lab"]
+	path = marble-lab
+	url = git@github.com:qazniak-bl/marble-lab
