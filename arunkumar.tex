@@ -38,7 +38,7 @@ pdfauthor={Pranav Arunkumar, Lukas Fendrick, Sophia Maselli, Dylan Arello, Carte
 \usepackage{fancyhdr}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[RE,RO]{J S\&E \textbf{2}, xx--xx (2026)} % FOR EDITOR ONLY
+\fancyhead[RE,RO]{J S\&E \textbf{3}, 1--3 (2027)} % FOR EDITOR ONLY
 \fancyhead[LO]{Arunkumar \emph{et al}} % if many authors
 %\fancyhead[LO]{John and Dee} % if short enough to list all authors
 \fancyhead[LE]{Verifying Tartaglia's theory of cannonball motion} % full or short title depending on what fits
@@ -47,7 +47,7 @@ pdfauthor={Pranav Arunkumar, Lukas Fendrick, Sophia Maselli, Dylan Arello, Carte
 \fancyfoot[C]{\thepage}
 \fancypagestyle{mytitlepage}{
 \fancyhf{}
-\fancyhead[C]{Journal of Science \& Engineering \textbf{3}, xx--xx (2027)} % FOR EDITOR ONLY
+\fancyhead[C]{Journal of Science \& Engineering \textbf{3}, 1--3 (2027)} % FOR EDITOR ONLY
 \fancyfoot[C]{\thepage}
 \fancyfoot[L]{\scriptsize\copyright\ 2027 J S\&E \href{https://creativecommons.org/licenses/by-nc/4.0/}{CC-BY-NC 4.0}}
 }
@@ -68,16 +68,16 @@ pdfauthor={Pranav Arunkumar, Lukas Fendrick, Sophia Maselli, Dylan Arello, Carte
 % For S&E authors
 \affiliation{Science \& Engineering Magnet Program, \href{https://manalapan.frhsd.com/}{Manalapan High School}, Englishtown, NJ 07726 USA}
 %\date{\today}
-\received{13 May 2026} % FOR EDITOR USE ONLY
+\received{9 October 2026} % FOR EDITOR USE ONLY
 %\revised[revised~]{13 May 2026} % FOR EDITOR USE ONLY
-\accepted[accepted~]{13 May 2026} % FOR EDITOR USE ONLY
-\published[published~]{13 May 2026} % FOR EDITOR USE ONLY
+\accepted[accepted~]{30 December 2026} % FOR EDITOR USE ONLY
+\published[published~]{xx Jan 2027} % FOR EDITOR USE ONLY
 
 
 
 % AUTHORS PUT YOUR MANUSCRIPT IN BELOW HERE
 \begin{abstract}
- Nicolo Tartaglia theorized in his 1573 work \emph{Nova Sciencia} that projectiles travel furthest when shot at 45° and travel a linear trajectory before curving straight down. In this study, we tested his theories with modern physics models and determined that his theories do not hold true. We shot a 16mm stainless steel marble out of a PASCO ME-6825 launcher aimed at different angles and recorded the horizontal displacement for each. The data were then plotted in python and a regression was created based on modern mathematical models, as well as the residuals between for the regression. A Shapiro-Wilk test of the residuals yielded a p-value of 0.06682, indicating our residuals were normally distributed and corroborated our modern model.
+Nicolo Tartaglia theorized in his 1573 work \emph{Nova Sciencia} that projectiles travel furthest when shot at \ang{45} and travel a linear trajectory before curving straight down. In this study, we tested his theories with modern physics models and determined that his theories do not hold true. We shot a \qty{16}{\milli\meter} stainless steel marble out of a PASCO ME-6825 launcher aimed at different angles and recorded the horizontal displacement for each. The data were then plotted in python and a regression was created based on modern mathematical models, as well as the residuals between for the regression. A Shapiro-Wilk test of the residuals yielded a $p$-value of 0.06682, indicating our residuals were normally distributed and corroborated our modern model.
 
 %\vspace{1em} % Add space before DOI
 %\noindent DOI: \href{https://doi.org/10.64804/xxxxxx}{10.64808/xxxxxx}
@@ -86,12 +86,17 @@ pdfauthor={Pranav Arunkumar, Lukas Fendrick, Sophia Maselli, Dylan Arello, Carte
 % For revtex format this will not print on the article page but will be used in setting
 % the journal metadata so include keywords. Lowercase unless they are acronyms or proper nouns
 % and pick keywords that will actually help people find your work properly.
-\keywords{kinematics, pop, time series}
+\keywords{projectile motion, marble}
 
 \maketitle\thispagestyle{mytitlepage}
 \blfootnote{\\\emph{Published by the Journal of Science \& Engineering under the terms of the \href{https://creativecommons.org/licenses/by-nc/4.0/}{Creative Commons Attribution-NonCommercial 4.0 International} license. Further distribution of this work must maintain attribution to the author(s) and the published article's title, journal citation, and DOI.}}
 
 %The current column width is \the\columnwidth
+
+
+
+
+
 
 \section{Introduction}
 Nicolo Tartaglia was an Italian Renaissance mathematician, who was tasked with modeling the motion of cannonballs by the Doge of Venice in order to confer a military advantage. His predicted trajectory of cannonballs is as follows: first, the ball would move diagonally in a straight line, before curving in the arc of a circle and falling straight down as seen in \cref{fig:tart}.
@@ -103,32 +108,32 @@ Nicolo Tartaglia was an Italian Renaissance mathematician, who was tasked with m
 \label{fig:tart}
 \end{figure}
 
-He also predicted the horizontal ranges of cannonballs shot at various angles, concluding that they are symmetric at 45° and travel furthest at 45°. In this experiment, we aim to test his theories with more established mathematical models of projectile motion.
+He also predicted the horizontal ranges of cannonballs shot at various angles, concluding that they are symmetric at \ang{45} and travel furthest at \ang{45}. In this experiment, we aim to test his theories with more established mathematical models of projectile motion.
 
-The position of a projectile--such as a cannon--can be calculated by splitting its position into horizontal and vertical positions, as seen in Equations \cref{eq:horizontal} and \cref{eq:vertical}, where v0 represents the initial velocity of the projectile,  represents the initial angle, and x0 and y0 represent the initial positions on their respective axis \cite{tipler}.
+The position of a projectile--such as a cannon--can be calculated by splitting its position into horizontal and vertical positions, as seen in \cref{eq:horizontal} and \cref{eq:vertical}, where $v0$ represents the initial velocity of the projectile, $\theta$ represents the initial angle, and $x0$ and $y0$ represent the initial positions on their respective axis \cite{tipler}:
 \begin{equation}
-  x(t) = v_0\cos{\theta}t + x_0
+x(t) = v_0\cos{\theta}t + x_0,
 \label{eq:horizontal} % Label
 \end{equation}
-
 \begin{equation}
-  y(t) = v_0\sin{\theta}t-\frac{1}{2}gt^2 - y_0
+y(t) = v_0\sin{\theta}t-\frac{1}{2}gt^2 - y_0.
 \label{eq:vertical} % Label
 \end{equation}
-
-In order to calculate the horizontal range, we need to compute when y(t)=0 via quadratic formula, and substitute the resulting t value into x(t).
-
-Doing so, we get our final equation for which we fitted the data to.
-
+In order to calculate the horizontal range, we need to compute when $y(t)=0$ via quadratic formula, and substitute the resulting t value into $x(t)$. Doing so, we get our final equation for which we fitted the data to:
 \begin{equation}
-  displacement = v_0\cos{\theta}* \frac{-v_0\sin{\theta} - \sqrt{v^2(\sin{\theta)}^2 - 4(y_0)(-\frac{1}{2}g)}}{-g}
+\text{displacement} = v_0\cos{\theta}* \frac{-v_0\sin{\theta} - \sqrt{v^2(\sin{\theta)}^2 - 4(y_0)(-\frac{1}{2}g)}}{-g}.
 \label{eq:model}
 \end{equation}
 
 
 
+
+
+
+
+
 \section{Methods and materials}
-We conducted this experiment using a PASCO ME-6825 Mini Launcher (PASCO Scientific, Roseville, California) alongside a 16mm stainless steel marble with an average mass of 16.7g across 7 marbles, weighed using a Digital Pro Pocket Scale (Smart Weigh, New York, NY). We used these materials to repeat our methods across three trials. We used a C-clamp to hold the launcher against the edge of the table to ensure it did not move over the course of the experiment.
+We conducted this experiment using a PASCO ME-6825 Mini Launcher (PASCO Scientific, Roseville, California) alongside a \qty{16}{\milli\meter} stainless steel marble with an average mass of \qty{16.7}{\gram} across 7 marbles, weighed using a Digital Pro Pocket Scale (Smart Weigh, New York, NY). We used these materials to repeat our methods across three trials. We used a C-clamp to hold the launcher against the edge of the table to ensure it did not move over the course of the experiment.
 
 \begin{figure}
 \begin{center}
@@ -138,17 +143,24 @@ We conducted this experiment using a PASCO ME-6825 Mini Launcher (PASCO Scientif
 \label{fig:setup}
 \end{figure}
 
-Setting this up, we used two meter sticks, one at the standard length of 100cm, and another snapped in half, measuring around 55cm. We lined these up one after the other (starting at the tip of the cannon) to measure the distance the marble was shot out of our launcher. A sketch of our setup is visible in \cref{fig:setup}
+Setting this up, we used two meter sticks, one at the standard length of \qty{100}{\centi\meter}, and another snapped in half, measuring around \qty{55}{\centi\meter}. We lined these up one after the other (starting at the tip of the cannon) to measure the distance the marble was shot out of our launcher. A sketch of our setup is visible in \cref{fig:setup}
 
-We began each of our three trials by setting our mini launcher to be parallel to the ground, at an angle of 0°. We then inserted the marble into the launcher until it clicked once. We recorded each trial with the webcam of the Lenovo Ideapad 5i (Lenovo, Morrisville, North Carolina) at 30 FPS. However, the quality of these recordings were too low to be useful to us, so they were never used to collect data.
-Instead, we would have a group member estimate the distance of the shot by recording the length at which the marble fell below the table. Then, using a protractor, we increased the angle by 7.5° and repeated the process again, eventually stopping the trial after 90°.
+We began each of our three trials by setting our mini launcher to be parallel to the ground, at an angle of \ang{0}. We then inserted the marble into the launcher until it clicked once. We recorded each trial with the webcam of the Lenovo Ideapad 5i (Lenovo, Morrisville, North Carolina) at 30 FPS. However, the quality of these recordings were too low to be useful to us, so they were never used to collect data.
+Instead, we would have a group member estimate the distance of the shot by recording the length at which the marble fell below the table. Then, using a protractor, we increased the angle by \ang{7.5} and repeated the process again, eventually stopping the trial after \ang{90}.
 
-At a later point in time, we recorded a brief trajectory shot using an Arducam OV9281 1MP USB Camera (Arducam, Nanjing, China) set to 60FPS. We then extracted the frames via ffmpeg(v8.1.2) and superimposed the images via AstroImageJ\cite{Collins:2017:AstroImageJ}.
+At a later point in time, we recorded a brief trajectory shot using an Arducam OV9281 1MP USB Camera (Arducam, Nanjing, China) set to 60FPS. We then extracted the frames via ffmpeg(v8.1.2) and superimposed the images via AstroImageJ \cite{Collins:2017:AstroImageJ}.
 
 To perform statistical analysis, we plotted our data and created a regression model with the use of the NumPy, SciPy, and Matplotlib libraries\cite{numpy,scipy,matplotlib}.
 
 
 All code and figures used in this paper can be found at \url{https://github.com/qazniak-bl/marble-lab}.
+
+
+
+
+
+
+
 
 \section{Results}
 
@@ -185,7 +197,7 @@ The data in \cref{tab:projectile-distance} show our measurements across three tr
 \end{table}
 
 Using this data we used python to plot and create a regression function according to the model in Equation \cref{eq:model} via Scipy and Matplotlib\cite{scipy,matplotlib}.
-Our regression is visible in \cref{fig:regression} and produced an estimated initial velocity (v0) of 290.8049 cm/s and an estimated initial height of 8.7794 cm.
+Our regression is visible in \cref{fig:regression} and produced an estimated initial velocity ($v0$) of \qty{2.908049}{\meter\per\second} SIGFIG MUCH and an estimated initial height of \qty{8.7794}{\centi\meter}.
 \begin{figure}
   \centering
     \includesvg[width=0.99\columnwidth]{figures/Figure_1}
@@ -201,9 +213,9 @@ We used this same regression to generate a plot of the residuals, visible in \cr
     \label{fig:residual}
 \end{figure}
 
-To verify that the regression equation was a good fit for the data, we conducted a Shapiro-Wilk test on the residuals to assess their normality. Published in 1965 by Samuel Stanford Shapiro and Martin Wilk, this test assesses whether the given data has a normal distribution\cite{shapiro:1965:shapiro}. In relation to the data we collected, the regression would be a good fit if the residuals were found to be normally distributed; this was our null hypothesis. In performing the Shapiro-Wilk test on our residuals, we got a test statistic of 0.9473 and a p-value of 0.06682.
+To verify that the regression equation was a good fit for the data, we conducted a Shapiro-Wilk test on the residuals to assess their normality. Published in 1965 by Samuel Stanford Shapiro and Martin Wilk, this test assesses whether the given data has a normal distribution \cite{shapiro:1965:shapiro}. In relation to the data we collected, the regression would be a good fit if the residuals were found to be normally distributed; this was our null hypothesis. In performing the Shapiro-Wilk test on our residuals, we got a test statistic of 0.9473 and a $p$-value of 0.06682. % Uh this just tests if residuals are normal; not that it is a good fit?
 
-The super-imposed trajectory of the marble can be found in \cref{fig:trajectory}.
+The superimposed trajectory of the marble can be found in \cref{fig:trajectory}.
 \begin{figure}
   \centering
   \includegraphics[width=1\columnwidth]{figures/MAX_differenceStack.png}
@@ -213,36 +225,47 @@ The super-imposed trajectory of the marble can be found in \cref{fig:trajectory}
 
 
 
+
+
+
+
+
 \section{Discussion}
 
-Our polynomial fit produces an $R^2$ value of 0.8971, which means that our model in equation \cref{eq:model} accounted for 89.71\% of the variation when we model horizontal range as a function of angle.
-This indicates our model fit the data fairly well. The results of our Shapiro-Wilk test also corroborate this: our p-value of 0.06682 is greater than our significance level of $\alpha=0.05$, so we have no reason to reject our null hypothesis that the residuals are normally distributed\cite{shapiro:1965:shapiro}, indicative of a good model.
+Our polynomial fit produces an $R^2$ value of 0.8971, which means that our model in equation \cref{eq:model} accounted for 89.71\% of the variation when we model horizontal range as a function of angle. This indicates our model fit the data fairly well. The results of our Shapiro-Wilk test also corroborate this: our $p$-value of 0.06682 is greater than our significance level of $\alpha=0.05$, so we have no reason to reject our null hypothesis that the residuals are normally distributed\cite{shapiro:1965:shapiro}, indicative of a good model.
 
 Furthermore, our trajectory found in \cref{fig:trajectory} is nothing like what Tartaglia predicted in \cref{fig:tart}. Our trajectory follows a parabolic shape, lacks any circular arc, and doesn't fall straight down. As such, we can discredit his second theory.
 
-Tartaglia also predicted that horizontal range would be maximized at 45°, but our data in \cref{tab:projectile-distance} shows that horizontal range actually reached its maximum at 37.5°. Our model shows that Tartaglia’s prediction is only true if the initial height of the projectile was 0, but we had an initial height of ~8 cm.
- Additionally, there is no obvious symmetry around the angle of maximum range, although this could be due to our lack of proper recording equipment.
-Thus, we conclude that Tartaglia's initial claim about the angle of maximum range is only true under specific conditions, but we can not reliably deny his claim regarding the symmetry of the range.
+Tartaglia also predicted that horizontal range would be maximized at \ang{45}, but our data in \cref{tab:projectile-distance} shows that horizontal range actually reached its maximum at \ang{37.5}. Our model shows that Tartaglia’s prediction is only true if the initial height of the projectile was \qty{0}{\meter}, but we had an initial height of $\sim\qty{8}{\centi\meter}$.
+ 
+Additionally, there is no obvious symmetry around the angle of maximum range, although this could be due to our lack of proper recording equipment. Thus, we conclude that Tartaglia's initial claim about the angle of maximum range is only true under specific conditions, but we can not reliably deny his claim regarding the symmetry of the range.
 
 However, it should be noted that our measurements of range were only estimates that group members observed during the launch, and they could not be verified since the recordings were of extremely poor quality. This most significantly harmed the accuracy and precision of our results.
 
-For instance, row 13 of \cref{tab:projectile-distance} displays a range of only 2 \unit{cm}, which is unlikely to be the true range, but is instead an inaccurate estimate recorded by our group.
-
-
+For instance, row 13 of \cref{tab:projectile-distance} displays a range of only \qty{2}{\centi\meter}, which is unlikely to be the true range, but is instead an inaccurate estimate recorded by our group.
 
 % We encountered a couple human errors as we did our tests and experiments. A major experience with these errors was a mistake we encountered while angling the cannon.
-% These measurements caused our own data tables to have a large margin of error as we progressed in our trials. Our cannon was supposed to start at 0°, incrementing by 7.5° for each shot until 90° is reached; however we ended up shortening the increment, and so, when we were intending to be at 90° when we were actually at around 80°.
+% These measurements caused our own data tables to have a large margin of error as we progressed in our trials. Our cannon was supposed to start at \ang{0}, incrementing by \ang{7.5} for each shot until \ang{90} is reached; however we ended up shortening the increment, and so, when we were intending to be at \ang{90} when we were actually at around 80°.
 % To remedy this, we re-did our original trial. This took more time, and in hindsight we should have been more precise with our measurements. We also did not have the greatest tools to record the distance at which the marble fell below the table.
 
 Additionally, the camera we used to map the trajectory of the marble (Arducam) had some lens distortion, resulting in a parabolic view of the shot. While we could have accounted for this, we had no need to, as this video was only used to map out the trajectory and not used to extract measurements.
+
+
+
+
+
 
 
 \section{Acknowledgements}
 SM tracked the motion of the marble and recorded the distance it traveled. LF recorded the videos and wrote part of the discussion. PA and CK took turns launching the marble at various degrees in different trials. CK wrote methods and materials. PA performed the data analysis and wrote up the results. DA ensured the marble did not stray too far from the site after each launch.
 
 
-\bibliographystyle{plain}
 
+
+
+
+
+\bibliographystyle{plain}
 \bibliography{arunkumar}
 %References
 % [1] P.A. Tipler and G. Mosca. Physics for Scientists and Engineers, 5th ed. (W H Freeman and Company, New York, 2004).
