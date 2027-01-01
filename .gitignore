@@ -1,3 +1,9 @@
+*~
+*.fgx
+*.tbx
+*.vdx
+*Notes.bib
+
 ## Core latex/pdflatex auxiliary files:
 *.aux
 *.lof
